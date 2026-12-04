@@ -174,15 +174,15 @@
     "abonnements": [
       {
         "id": "hebergement",
-        "nom": "Hébergement, nom de domaine et e-mail pro",
+        "nom": "Hébergement et nom de domaine",
         "prix": 75,
         "periode": "an",
         "obligatoire": true,
-        "texte": "Je réserve et je gère votre nom de domaine, l’hébergement, la sécurité (cadenas https) et votre adresse e-mail pro. Vous n’avez rien à gérer.",
+        "texte": "Je réserve et je gère votre nom de domaine, l’hébergement et la sécurité (cadenas https). Vous n’avez rien à gérer.",
         "points": [
           "Nom de domaine réservé à votre nom : il reste à vous",
           "Hébergement et sécurité",
-          "Adresse e-mail pro (ex. contact@votre-nom.be)"
+          "Site toujours en ligne, sans rien à surveiller"
         ]
       },
       {

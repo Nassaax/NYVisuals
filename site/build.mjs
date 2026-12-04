@@ -127,8 +127,8 @@ const subs = T.abonnements;
 const subHeb = subs.find((a) => a.obligatoire);
 const subSuivi = subs.find((a) => !a.obligatoire);
 const faq = [
-  ['À qui appartient le site ?', 'À vous : votre nom de domaine est réservé à votre nom, et vos textes, vos photos et votre logo vous appartiennent, quelle que soit la formule. De mon côté, je m\u2019occupe de toute la technique : hébergement, sécurité, adresse e-mail pro.'],
-  ['Pourquoi l\u2019hébergement est-il obligatoire ?', 'Sans hébergement, un site ne peut pas être en ligne. Pour 75\u00a0€ par an, je réserve et je gère votre nom de domaine, l\u2019hébergement, la sécurité et votre adresse e-mail pro : vous n\u2019avez rien à gérer ni à surveiller.'],
+  ['À qui appartient le site ?', 'À vous : votre nom de domaine est réservé à votre nom, et vos textes, vos photos et votre logo vous appartiennent, quelle que soit la formule. De mon côté, je m\u2019occupe de toute la technique : hébergement et sécurité.'],
+  ['Pourquoi l\u2019hébergement est-il obligatoire ?', 'Sans hébergement, un site ne peut pas être en ligne. Pour 75\u00a0€ par an, je réserve et je gère votre nom de domaine, l\u2019hébergement et la sécurité : vous n\u2019avez rien à gérer ni à surveiller.'],
   ['Puis-je le modifier moi-même ?', 'Le plus simple : vous m\u2019envoyez un message et je fais la modification. Avec le suivi complet (200\u00a0€ par an), les modifications sont comprises : 5 par mois avec Essentiel, 10 avec Pro, sans limite raisonnable avec Sur mesure. Si vous changez souvent certaines informations (horaires, prix, dates), un petit espace pour les modifier vous-même peut être ajouté en option.'],
   ['Que se passe-t-il si j\u2019arrête l\u2019abonnement ?', 'Sans le suivi, le site reste en ligne : vous payez simplement les modifications quand vous en avez besoin. Sans l\u2019hébergement, le site ne peut plus être en ligne. Dans tous les cas, votre nom de domaine, vos textes, vos photos et votre logo restent à vous, et les conditions de reprise du site sont écrites noir sur blanc dans le contrat, avant de commencer.'],
   ['Combien de temps faut-il pour créer un site ?', 'Cela dépend du projet : un logo, une landing page ou un site complet ne demandent pas le même travail, et vos retours comptent aussi. Après notre premier échange, je vous donne un délai précis, par écrit, avec le devis.'],
@@ -497,7 +497,7 @@ ${headerHtml()}
           <p class="subc-price">${eur(a.prix)}<small>par an</small></p>
         </article>`).join('')}
       </div>
-      <p class="subs-note" data-reveal>${I.info}<span><strong>L’hébergement est obligatoire</strong> : c’est lui qui garde votre site en ligne, avec votre nom de domaine et votre adresse e-mail pro. Le suivi est conseillé, pas obligatoire.</span></p>
+      <p class="subs-note" data-reveal>${I.info}<span><strong>L’hébergement est obligatoire</strong> : c’est lui qui garde votre site en ligne, sur votre nom de domaine. Le suivi est conseillé, pas obligatoire.</span></p>
       <div class="estim dark" data-reveal>
         <div class="estim-l">
           <h3>Votre estimation</h3>
