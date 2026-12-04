@@ -76,6 +76,10 @@ h1 em{font-style:normal;color:${A}}
 .ex{border-radius:var(--r);border:1.5px dashed rgba(11,19,36,.3);padding:var(--pp);display:flex;justify-content:space-between;align-items:center;gap:var(--g)}
 .ex .ext{margin-top:.5em;font:400 var(--sm)/1.4 I}
 .ex b{font:800 var(--sp)/1 J;letter-spacing:-.03em}
+.supp{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1em}
+.supp ul{display:flex;flex-wrap:wrap;gap:.45em}
+.supp li{padding:.45em .9em;border-radius:99px;background:#FFEDE6;color:#B4361A;font:600 var(--sm)/1 I}
+.supp .sn{font:400 var(--sm)/1 I;color:#5b6475}
 .foot{background:${N};color:${P};display:flex;align-items:center;justify-content:space-between}
 .foot .c{display:flex;align-items:center;gap:.5em;font:700 var(--fc)/1 I}
 .foot .c svg{width:1.3em;height:1.3em;color:${A}}
@@ -100,6 +104,9 @@ const yearPro = heb.prix + suivi.prix;
 const example = () => `<div class="ex"><div><p class="k">Exemple</p><p class="ext">${esc(pro.nom)} (${eur(pro.prix)}) + hébergement (${eur(heb.prix)}/an) + suivi (${eur(suivi.prix)}/an)</p></div>
     <div style="display:flex;gap:1.6em;text-align:right"><div><p class="k" style="color:#5b6475">Au départ</p><b style="display:block;margin-top:.35em">${eur(startPro)}</b></div><div><p class="k" style="color:#5b6475">Puis par an</p><b style="display:block;margin-top:.35em">${eur(yearPro)}</b></div></div></div>`;
 
+const S = T.supplements;
+const supp = () => `<div class="supp"><p class="k">${esc(S.titre)}</p><ul>${S.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="sn">${esc(S.note)}</p></div>`;
+
 const formats = {
   a4: {
     w: 794, h: 1123, pdf: true,
@@ -115,7 +122,7 @@ const formats = {
   <section><h2 class="step" style="margin-bottom:18px"><span>01</span>Votre site</h2>${planCards()}</section>
   <section><h2 class="step" style="margin-bottom:10px"><span>02</span>Les abonnements</h2>${subCards()}</section>
   ${example()}
-  <p style="font-size:11.5px;color:#5b6475">${esc(T.autre)}</p>
+  ${supp()}
 </main>
 <footer class="foot" style="position:absolute;left:0;right:0;bottom:0;height:78px;padding:0 44px">
   <div class="c">${igIco}${esc(ig)}</div>
@@ -124,17 +131,18 @@ const formats = {
   },
   carre: {
     w: 1080, h: 1080,
-    vars: '--k:15px;--h1:66px;--st:30px;--g:16px;--r:24px;--pp:22px;--pg:12px;--lg:8px;--ph:32px;--pr:46px;--sm:17px;--xs:14px;--bd:14px;--sh:21px;--sp:32px;--ic:50px;--fc:26px',
+    vars: '--k:15px;--h1:62px;--st:30px;--g:14px;--r:24px;--pp:20px;--pg:10px;--lg:8px;--ph:30px;--pr:42px;--sm:17px;--xs:14px;--bd:14px;--sh:21px;--sp:32px;--ic:50px;--fc:26px',
     body: `
-<header class="top" style="padding:44px 56px 34px">
+<header class="top" style="padding:38px 56px 30px">
   ${svg('logo/final/symbole-fonce.svg', 'ghost', 'g2').replace('class="ghost"', 'class="ghost" style="right:-60px;top:-40px;width:360px"')}
   ${svg('logo/final/logo-horizontal-fonce.svg', 'logo', 'l2').replace('class="logo"', 'class="logo" style="width:250px"')}
   <h1 style="margin-top:26px">Des prix clairs, <em>dès le départ.</em></h1>
 </header>
-<main style="padding:38px 56px 0;display:grid;gap:22px">
-  ${planCards({ phrase: false, unit: false, items: 4 })}
+<main style="padding:36px 56px 0;display:grid;gap:18px">
+  ${planCards({ phrase: false, unit: false, items: 3 })}
   ${subCards({ texte: false, points: false })}
   ${example()}
+  ${supp()}
 </main>
 <footer class="foot" style="position:absolute;left:0;right:0;bottom:0;height:96px;padding:0 56px">
   <div class="c">${igIco}${esc(ig)}</div>

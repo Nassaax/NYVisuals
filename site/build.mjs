@@ -512,7 +512,7 @@ ${headerHtml()}
           ${btn('Demander mon devis', '#contact', { attrs: 'data-estim-cta' })}
         </div>
       </div>
-      <p class="tar-autre" data-reveal>${esc(T.autre)} <a href="#contact">Parlons-en</a></p>
+      <div class="supp" data-reveal><h3 class="supp-t">${I.plus}${esc(T.supplements.titre)}</h3><ul>${T.supplements.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>${esc(T.supplements.note)} <a href="#contact">Parlons-en</a></p></div>
       <div class="incl" data-reveal>
         <h3 class="incl-title">Dans chaque site</h3>
         <div class="incl-grid">${[[I.browser, 'Mise en ligne comprise', 'Sur votre nom de domaine, avec le cadenas de sécurité.'], [I.phone, 'Pensé pour le téléphone', 'Testé sur un écran de 390 px.'], [I.spark, 'Écran d’ouverture animé', 'Votre logo qui se construit, une fois par visite.'], [I.chat, 'Contact direct', 'Message prêt dans WhatsApp, e-mail en secours.'], [I.file, 'Mentions légales prévues', 'Et une politique de confidentialité à votre nom.'], [I.shield, 'Sans cookie ni traceur', 'Pas de bandeau cookies à imposer.']].map(([ic, t, d]) => `<div class="incl-card"><span class="incl-ico">${ic}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>

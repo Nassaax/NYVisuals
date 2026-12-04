@@ -126,7 +126,7 @@
     "logo": "pilotia-logo-clair.png"
   },
   "tarifs": {
-    "_note": "Prix affichés sur le site et sur le flyer prix (marketing/tarifs). Montants choisis par Nasser le 04/12/2026. Mention TVA à confirmer avec son comptable avant l'ouverture.",
+    "_note": "Prix affichés sur le site et sur le flyer prix (marketing/tarifs). Montants choisis par Nasser le 04/12/2026. Pas de mention TVA : Nasser sera sous le régime de la franchise (choix du 04/12/2026).",
     "mention": "Prix de départ. Devis gratuit et écrit avant de commencer.",
     "formules": [
       {
@@ -153,7 +153,6 @@
           "Tout l’Essentiel",
           "Jusqu’à 5 pages",
           "Design sur mesure, codé à la main",
-          "Création graphique : logo, carte de visite, affiches",
           "Avec le suivi : 10 modifications par mois"
         ]
       },
@@ -195,6 +194,15 @@
         "texte": "Modifications, corrections et améliorations après la livraison."
       }
     ],
-    "autre": "Juste un logo, une vidéo ou des visuels pour vos réseaux ? Sur devis."
+    "supplements": {
+      "titre": "En supplément, sur devis",
+      "items": [
+        "Logo",
+        "Carte de visite",
+        "Affiches et flyers",
+        "Visuels pour vos réseaux"
+      ],
+      "note": "Aussi possible sans site."
+    }
   }
 }
