@@ -32,6 +32,7 @@ const wordRatio = ww / wh;
 const ic = (d, extra = '') => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 const I = {
   arrow: ic('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  lock: ic('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
   check: ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 'stroke-width="2.2"'),
   pin: ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
   spark: ic('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
@@ -119,23 +120,24 @@ const steps = [
   ['Retouches', 'Vous demandez, j\u2019ajuste : textes, photos, couleurs, ordre des sections. Jusqu\u2019à ce que ce soit vous.'],
   ['Mise en ligne', 'Votre site part sur votre nom de domaine, prêt à être trouvé, partagé et installé sur un téléphone.'],
 ];
-const plans = [
-  { id: 'A', nom: 'Création', sub: 'Vente unique : tout est créé à votre nom.', prix: 'Sur devis', prixNote: 'Un prix fixe, annoncé avant de commencer.', best: false,
-    items: ['Logo, site ou visuels selon votre projet', 'Hébergement et code à votre nom', 'Fichiers sources remis à la livraison', 'Modifications ultérieures facturées à l\u2019intervention'] },
-  { id: 'B', nom: 'Création + suivi', sub: 'La création, puis je m\u2019occupe de tout le côté technique.', prix: 'Sur devis', prixNote: 'Création + abonnement mensuel.', best: true,
-    items: ['Tout ce que comprend la formule Création', 'Hébergement et sécurité compris', 'Petites mises à jour comprises', 'Suivi technique : vous n\u2019avez rien à gérer', 'Vous restez propriétaire de votre nom de domaine, de vos textes et de vos photos'] },
-];
+const T = cfg.tarifs;
+const eur = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const plans = T.formules;
+const subs = T.abonnements;
+const subHeb = subs.find((a) => a.obligatoire);
+const subSuivi = subs.find((a) => !a.obligatoire);
 const faq = [
-  ['À qui appartient le site ?', 'À vous : votre nom de domaine, vos textes, vos photos et votre logo vous appartiennent, quelle que soit la formule. Avec la formule Création, tout est en plus créé directement à votre nom, hébergement compris. Avec la formule Création + suivi, je gère l\u2019hébergement et la technique pour vous.'],
-  ['Puis-je le modifier moi-même ?', 'Le plus simple : vous m\u2019envoyez un message et je fais la modification. Les petites mises à jour sont comprises dans la formule Création + suivi. Si vous changez souvent certaines informations (horaires, prix, dates), un petit espace pour les modifier vous-même peut être ajouté en option.'],
-  ['Que se passe-t-il si j\u2019arrête l\u2019abonnement ?', 'Votre nom de domaine, vos textes, vos photos et votre logo restent à vous. Les conditions de reprise du site (par exemple son transfert vers votre propre hébergement) sont écrites noir sur blanc dans le contrat, avant de commencer.'],
+  ['À qui appartient le site ?', 'À vous : votre nom de domaine est réservé à votre nom, et vos textes, vos photos et votre logo vous appartiennent, quelle que soit la formule. De mon côté, je m\u2019occupe de toute la technique : hébergement, sécurité, adresse e-mail pro.'],
+  ['Pourquoi l\u2019hébergement est-il obligatoire ?', 'Sans hébergement, un site ne peut pas être en ligne. Pour 75\u00a0€ par an, je réserve et je gère votre nom de domaine, l\u2019hébergement, la sécurité et votre adresse e-mail pro : vous n\u2019avez rien à gérer ni à surveiller.'],
+  ['Puis-je le modifier moi-même ?', 'Le plus simple : vous m\u2019envoyez un message et je fais la modification. Avec le suivi complet (200\u00a0€ par an), les modifications sont comprises : 5 par mois avec Essentiel, 10 avec Pro, sans limite raisonnable avec Sur mesure. Si vous changez souvent certaines informations (horaires, prix, dates), un petit espace pour les modifier vous-même peut être ajouté en option.'],
+  ['Que se passe-t-il si j\u2019arrête l\u2019abonnement ?', 'Sans le suivi, le site reste en ligne : vous payez simplement les modifications quand vous en avez besoin. Sans l\u2019hébergement, le site ne peut plus être en ligne. Dans tous les cas, votre nom de domaine, vos textes, vos photos et votre logo restent à vous, et les conditions de reprise du site sont écrites noir sur blanc dans le contrat, avant de commencer.'],
   ['Combien de temps faut-il pour créer un site ?', 'Cela dépend du projet : un logo, une landing page ou un site complet ne demandent pas le même travail, et vos retours comptent aussi. Après notre premier échange, je vous donne un délai précis, par écrit, avec le devis.'],
   ['Faut-il déjà avoir un logo ?', 'Non. Si vous en avez un, je le mets en valeur. Sinon, je vous propose 2 ou 3 pistes de logo avant de commencer le site, pour que tout soit cohérent.'],
   ['Avez-vous besoin de mes photos ?', 'Les vraies photos de votre travail, de votre lieu ou de votre équipe donnent les meilleurs résultats, et je les mets en valeur. Je n\u2019utilise que des images dont vous avez les droits. Sans photos, je travaille avec des illustrations et une mise en page soignée, jamais avec de fausses réalisations.'],
 ];
 const delais = ['Dès que possible', 'Dans 1 à 3 mois', 'Pas pressé, je me renseigne'];
 const projectTypes = [['Logo et identité', I.logo], ['Site vitrine', I.browser], ['Landing page', I.target], ['Visuels réseaux', I.phone], ['Fiche Google', I.pin], ['Je ne sais pas encore', I.question]];
-const budgets = ['Moins de 1 000 €', '1 000 à 2 500 €', '2 500 à 5 000 €', 'Plus de 5 000 €', 'Je ne sais pas encore'];
+const budgets = ['Moins de 600 €', '600 à 1 000 €', 'Plus de 1 000 €', 'Je ne sais pas encore'];
 
 const works = cfg.realisations.filter((w) => w.afficher);
 for (const w of works) for (const k of ['ordi', 'mobile']) {
@@ -204,6 +206,7 @@ const jsonld = {
 };
 const front = {
   nom: cfg.nom, instagram: (ct.instagram || '').replace(/^@/, ''), whatsapp: ct.whatsapp || '', email: ct.email || '',
+  tarifs: { plans: plans.map((p) => ({ id: p.id, nom: p.nom, prix: p.prix, des: !!p.aPartirDe })), heb: subHeb.prix, suivi: subSuivi.prix },
   bientot: `Le formulaire s'activera très bientôt${cfg.ouverture && cfg.ouverture.bandeau ? ` (${cfg.ouverture.texte.toLowerCase()})` : ''}. Merci de votre patience !`,
 };
 
@@ -214,7 +217,7 @@ const headerHtml = (b = '') => `<header class="top">
   <div class="wrap">
     <a class="brand" href="${b ? '/' : '#top'}" aria-label="${esc(cfg.nom)}, ${b ? 'accueil' : 'retour en haut'}">${lockup()}</a>
     <nav class="nav" aria-label="Navigation principale">
-      ${[['#services', 'Services'], ['#essayer', 'Essayez'], ['#methode', 'Méthode'], ['#formules', 'Formules'], ['#realisations', 'Réalisations'], ['#faq', 'FAQ']].map(([h, l]) => `<a href="${L(b, h)}">${l}</a>`).join('')}
+      ${[['#services', 'Services'], ['#essayer', 'Essayez'], ['#methode', 'Méthode'], ['#formules', 'Tarifs'], ['#realisations', 'Réalisations'], ['#faq', 'FAQ']].map(([h, l]) => `<a href="${L(b, h)}">${l}</a>`).join('')}
     </nav>
     ${btn('Parlons de votre projet', L(b, '#contact'), { cls: 'sm top-cta dark-btn' })}
   </div>
@@ -223,7 +226,7 @@ const footerHtml = (b = '') => `<footer class="foot dark">
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">${lockup()}<p>${esc(cfg.slogan)}</p></div>
-      <div><h2 class="fh">Le studio</h2><ul><li><a href="${L(b, '#services')}">Services</a></li><li><a href="${L(b, '#methode')}">Méthode</a></li><li><a href="${L(b, '#formules')}">Formules</a></li><li><a href="${L(b, '#realisations')}">Réalisations</a></li><li><a href="${L(b, '#apropos')}">À propos</a></li></ul></div>
+      <div><h2 class="fh">Le studio</h2><ul><li><a href="${L(b, '#services')}">Services</a></li><li><a href="${L(b, '#methode')}">Méthode</a></li><li><a href="${L(b, '#formules')}">Tarifs</a></li><li><a href="${L(b, '#realisations')}">Réalisations</a></li><li><a href="${L(b, '#apropos')}">À propos</a></li></ul></div>
       <div><h2 class="fh">Contact</h2><ul><li><a href="${L(b, '#contact')}">Parlons de votre projet</a></li><li>${esc(cfg.zone)}</li>${cfg.ouverture && cfg.ouverture.bandeau ? `<li>${esc(cfg.ouverture.texte)}</li>` : ''}${ct.email ? `<li><a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a></li>` : ''}</ul>
         ${socials.length ? `<div class="socials" style="margin-top:16px">${socials.map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener" aria-label="${k}">${I[k] || I.spark}</a>`).join('')}</div>` : ''}</div>
       <div><h2 class="fh">Informations</h2><ul><li><button class="linkbtn" type="button" data-open="dlg-mentions">Mentions légales</button></li><li><button class="linkbtn" type="button" data-open="dlg-privacy">Confidentialité</button></li><li><a href="${L(b, '#faq')}">Questions fréquentes</a></li></ul></div>
@@ -241,7 +244,7 @@ const tabbarHtml = (b = '') => `<nav class="tabbar" aria-label="Navigation mobil
 const dialogsHtml = (b = '') => `<dialog class="sheet" id="dlg-menu" aria-label="Menu">
   <div class="grab"></div>
   <nav>
-    ${[['#essayer', 'Essayez vous-même'], ['#services', 'Services'], ['#methode', 'Méthode'], ['#formules', 'Formules'], ['#realisations', 'Réalisations'], ['#apropos', 'À propos'], ['#faq', 'Questions fréquentes'], ['#contact', 'Parlons de votre projet']].map(([h, l]) => `<a href="${L(b, h)}">${l}${I.arrow}</a>`).join('')}
+    ${[['#essayer', 'Essayez vous-même'], ['#services', 'Services'], ['#methode', 'Méthode'], ['#formules', 'Tarifs'], ['#realisations', 'Réalisations'], ['#apropos', 'À propos'], ['#faq', 'Questions fréquentes'], ['#contact', 'Parlons de votre projet']].map(([h, l]) => `<a href="${L(b, h)}">${l}${I.arrow}</a>`).join('')}
   </nav>
   <div class="sheet-foot"><button type="button" data-open="dlg-mentions">Mentions légales</button><button type="button" data-open="dlg-privacy">Confidentialité</button><button type="button" data-close>Fermer</button></div>
 </dialog>
@@ -473,21 +476,46 @@ ${headerHtml()}
   <section class="sec" id="formules" aria-labelledby="t-formules">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <p class="kicker">Formules</p>
-        <h2 class="h2" id="t-formules">Deux façons de travailler ensemble.</h2>
-        <p class="lead">Chaque projet est différent : je vous fais un devis clair, après un premier échange.</p>
+        <p class="kicker">Tarifs</p>
+        <h2 class="h2" id="t-formules">Des prix clairs, dès le départ.</h2>
+        <p class="lead">Trois formules pour votre site, puis un abonnement annuel pour qu’il reste en ligne. ${esc(T.mention)}</p>
       </div>
-      <div class="plans">
-        ${plans.map((p, i) => `<article class="plan${p.best ? ' best' : ''}" data-reveal style="--rd:${i * 0.1}s">${p.best ? '<span class="badge">La plus sereine</span>' : ''}
-          <div><p class="kicker">Formule ${p.id}</p><h3 style="margin-top:10px">${p.nom}</h3><p class="sub" style="margin-top:8px">${p.sub}</p></div>
-          <p class="price">${p.prix}<small>${p.prixNote}</small></p>
-          <ul>${p.items.map((t) => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
-          ${btn(p.best ? 'Choisir Création + suivi' : 'Choisir Création', '#contact', { cls: p.best ? '' : 'dark-btn', attrs: `data-formule="${p.id} · ${p.nom}"` })}
+      <h3 class="tar-step" data-reveal><span>01</span>Votre site</h3>
+      <div class="plans plans-3">
+        ${plans.map((p, i) => `<article class="plan${p.conseil ? ' best' : ''}" data-reveal style="--rd:${i * 0.1}s">${p.conseil ? '<span class="badge">Mon conseil</span>' : ''}
+          <div><h3>${esc(p.nom)}</h3><p class="sub" style="margin-top:8px">${esc(p.phrase)}</p></div>
+          <p class="price">${p.aPartirDe ? '<small class="from">À partir de</small>' : ''}${eur(p.prix)}<small>Paiement unique pour la création</small></p>
+          <ul>${p.items.map((t) => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>
+          ${btn('Choisir ' + p.nom, '#contact', { cls: p.conseil ? '' : 'dark-btn', attrs: `data-formule="${esc(p.nom)} · ${p.aPartirDe ? 'à partir de ' : ''}${eur(p.prix)}"` })}
         </article>`).join('')}
       </div>
+      <h3 class="tar-step" data-reveal><span>02</span>Les abonnements</h3>
+      <div class="subs">
+        ${subs.map((a, i) => `<article class="subc${a.obligatoire ? ' must' : ''}" data-reveal style="--rd:${i * 0.1}s">
+          <span class="subc-ico">${a.obligatoire ? I.lock : I.check}</span>
+          <div class="subc-body"><p class="subc-tag">${a.obligatoire ? 'Obligatoire' : 'Conseillé'}</p><h4>${esc(a.nom)}</h4><p>${esc(a.texte)}</p>${a.points ? `<ul>${a.points.map((t) => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>
+          <p class="subc-price">${eur(a.prix)}<small>par an</small></p>
+        </article>`).join('')}
+      </div>
+      <p class="subs-note" data-reveal>${I.info}<span><strong>L’hébergement est obligatoire</strong> : c’est lui qui garde votre site en ligne, avec votre nom de domaine et votre adresse e-mail pro. Le suivi est conseillé, pas obligatoire.</span></p>
+      <div class="estim dark" data-reveal>
+        <div class="estim-l">
+          <h3>Votre estimation</h3>
+          <div class="seg" role="radiogroup" aria-label="Formule du site">${plans.map((p) => `<label><input type="radio" name="e-plan" value="${p.id}"${p.conseil ? ' checked' : ''}><span>${esc(p.nom)}</span></label>`).join('')}</div>
+          <label class="tgl"><input type="checkbox" name="e-suivi" checked><span class="tgl-ui" aria-hidden="true"></span><span>Ajouter le suivi complet <small>${eur(subSuivi.prix)} par an</small></span></label>
+          <p class="estim-lock">${I.lock}<span>${esc(subHeb.nom)} : ${eur(subHeb.prix)} par an, toujours compris</span></p>
+        </div>
+        <div class="estim-r" aria-live="polite">
+          <p>À payer au départ<b data-e="start"></b></p>
+          <p>Puis chaque année<b data-e="year"></b></p>
+          <small>Le départ comprend la création et la première année d’abonnement.</small>
+          ${btn('Demander mon devis', '#contact', { attrs: 'data-estim-cta' })}
+        </div>
+      </div>
+      <p class="tar-autre" data-reveal>${esc(T.autre)} <a href="#contact">Parlons-en</a></p>
       <div class="incl" data-reveal>
-        <h3 class="incl-title">Ce qui est inclus</h3>
-        <div class="incl-grid">${[[I.logo, 'Fichiers du logo', 'SVG et PNG, versions claire et foncée.'], [I.phone, 'Pensé pour le téléphone', 'Testé sur un écran de 390 px.'], [I.spark, 'Écran d’ouverture animé', 'Votre logo qui se construit, une fois par visite.'], [I.chat, 'Contact direct', 'Message prêt dans WhatsApp, e-mail en secours.'], [I.file, 'Mentions légales prévues', 'Et une politique de confidentialité à votre nom.'], [I.shield, 'Sans cookie ni traceur', 'Pas de bandeau cookies à imposer.']].map(([ic, t, d]) => `<div class="incl-card"><span class="incl-ico">${ic}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
+        <h3 class="incl-title">Dans chaque site</h3>
+        <div class="incl-grid">${[[I.browser, 'Mise en ligne comprise', 'Sur votre nom de domaine, avec le cadenas de sécurité.'], [I.phone, 'Pensé pour le téléphone', 'Testé sur un écran de 390 px.'], [I.spark, 'Écran d’ouverture animé', 'Votre logo qui se construit, une fois par visite.'], [I.chat, 'Contact direct', 'Message prêt dans WhatsApp, e-mail en secours.'], [I.file, 'Mentions légales prévues', 'Et une politique de confidentialité à votre nom.'], [I.shield, 'Sans cookie ni traceur', 'Pas de bandeau cookies à imposer.']].map(([ic, t, d]) => `<div class="incl-card"><span class="incl-ico">${ic}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div>
       </div>
     </div>
   </section>
@@ -720,7 +748,7 @@ ${cfgScript()}
   <nav class="links-list" aria-label="Liens">
     <a class="lk lk-main" href="/#contact"><span>Parlons de votre projet<small>Le formulaire prépare votre message</small></span><span class="lk-disc">${I.arrow}</span></a>
     ${ig ? lk(`https://ig.me/m/${esc(ig)}`, I.instagram, 'Écrire sur Instagram', '@' + esc(ig), true) : ''}
-    ${lk('/', I.browser, 'Le site du studio', 'Services, méthode, formules')}
+    ${lk('/', I.browser, 'Le site du studio', 'Services, méthode, tarifs')}
     ${lk('/#realisations', I.folder, 'Réalisations', works.map((w) => esc(w.nom)).join(', '))}
     ${p ? lk(esc(p.lien), rings, `${esc(cfg.nom)} × ${esc(p.nom)}`, 'Stratégie + création', true) : ''}
   </nav>

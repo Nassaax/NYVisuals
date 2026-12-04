@@ -46,8 +46,9 @@ Skills : `motionsites-web-builder` pour design et mouvement ; `logo-design` pour
 3. **Démo** complète à ses couleurs sur une adresse de démonstration.
 4. **Retouches**.
 5. **Mise en ligne** :
-   - **A. Vente unique** : tout au nom du client (son GitHub, son hébergement), Nasser ajouté comme collaborateur ; modifications facturées à l'intervention.
-   - **B. Création + abonnement mensuel** (préférée) : Nasser garde la gestion technique, hébergement et petites mises à jour compris ; le client reste propriétaire de son domaine, ses textes, ses photos.
+   - **Tarifs (choisis par Nasser le 04/12/2026, source unique `tarifs` dans `config/studio.json`)** : création en paiement unique, **Essentiel 300 €** (1 page), **Pro 600 €** (jusqu'à 5 pages + logo, carte de visite, affiches ; « Mon conseil »), **Sur mesure à partir de 1 000 €** (pages illimitées, vidéo motion design si besoin, livraison prioritaire). Puis **hébergement + nom de domaine + e-mail pro 75 €/an, obligatoire** (Nasser gère domaine, hébergement, sécurité, e-mail ; le domaine est réservé **au nom du client**) et **suivi complet 200 €/an, conseillé** (5 / 10 / illimitées modifications par mois selon la formule). Logo, vidéo ou visuels seuls : sur devis.
+   - L'ancienne « vente unique » (tout chez le client) n'est plus proposée sur le site ; possible au cas par cas.
+   - Le client reste propriétaire de son domaine, ses textes, ses photos, son logo.
 6. **Remise** : fiche simple (comment demander une modification, ce qui est compris).
 
 ## Règles non négociables
@@ -76,6 +77,8 @@ Skills : `motionsites-web-builder` pour design et mouvement ; `logo-design` pour
 ## Flyers et annonces
 - `marketing/flyer/` : flyer pour Facebook Marketplace et 2ememain (carré 1080 et portrait 1080 × 1350), style « affiche papier » volontairement peu « IA » : grain papier, vraies captures scotchées, annotations manuscrites (police Caveat), couleurs franches sans dégradé. `node marketing/flyer/build.mjs` → `out/*.jpg`. Texte d'annonce prêt dans `annonce.md`. **Pas d'adresse de site sur le flyer ni dans l'annonce** tant que le nom de domaine définitif n'est pas acheté (demande de Nasser, 20/11/2026) : contact uniquement par @nayas.visuals.
 
+- `marketing/tarifs/` : flyer des prix (A4 PDF pour les prospects + carré Instagram), lu depuis `tarifs` de `config/studio.json`. `node marketing/tarifs/build.mjs` → `out/tarifs-a4.pdf`, `out/tarifs-carre.jpg`. Pas d'adresse de site : contact @nayas.visuals.
+
 - `marketing/entraide/` : visuel « Partage de compte » (entraide Instagram), publication 4:5 et story 9:16, aux couleurs du studio. Pas de marques ou d'univers d'autrui (ex. GTA) dans nos visuels. `node marketing/entraide/build.mjs`.
 
 ## Nayas Visuals × Pilotia (synergie)
@@ -99,6 +102,7 @@ Skills : `motionsites-web-builder` pour design et mouvement ; `logo-design` pour
 - **Blocs repris du prompt « effets Wall'PEB » (24/11/2026)** : comparatif « Sans ligne directrice / Avec Nayas Visuals » (`#pourquoi`, faits vrais uniquement, aucun concurrent nommé), « Ce qui est inclus » sous les formules, tuiles du formulaire avec pastille verte cochée et titres de groupes, deux anneaux qui se tracent au défilement dans le bloc Pilotia (cyan Pilotia / orange Nayas, étiquette « Stratégie + création »). Non repris : menus déroulants (site d'une page), cartes photo (pas de vraies photos), échelle et carte.
 - **Ajouts du 25/11/2026 (planche Design validée par Nasser)** : haut de page avec vraies captures (Pilotia ordinateur, Lallat téléphone) et logo NY qui se construit ; bloc « Une marque. Trois supports. » (`#marque`) ; une **page étude de cas par réalisation affichée** (`/realisations/<id>/`, générée depuis `realisations[]` : `livre`, `points`, `mobile`) ; page **`/liens/`** pour la bio Instagram ; formulaire de contact **en 3 étapes** (projet + délai + budget, coordonnées, récapitulatif + consentement). Avis client sur les études de cas : seulement s'il est réel, avec accord écrit.
 - **Passe MotionSites (26/11/2026)** : grand NY en filigrane qui se trace au chargement et glisse au défilement (`.ny-ghost`), captures du haut qui suivent la souris en profondeur (ordinateur seulement), grain et halo orange sur les fonds sombres, entrée « flou → net » du titre, bandeau défilant des services (`.band`, CSS seul, en pause au survol). Tout est coupé si l'utilisateur demande moins d'animations. Mesuré : 60 images/s au défilement sur téléphone.
+- **Tarifs (04/12/2026)** : section `#formules` renommée « Tarifs » dans le menu : 3 formules, 2 abonnements (hébergement mis en avant « Obligatoire » avec cadenas), petite estimation interactive (au départ / puis chaque année), FAQ « Pourquoi l'hébergement est-il obligatoire ? ». Fourchettes de budget du formulaire alignées (moins de 600 €, 600 à 1 000 €, plus de 1 000 €).
 - **Choix techniques** : polices auto-hébergées (aucun appel à Google), aucun cookie ni traceur, formulaire sans serveur (message prêt dans WhatsApp, e-mail en secours), site installable (manifeste + service worker), mentions légales et confidentialité en fenêtres.
-- **À valider par Nasser** : fourchettes de budget du formulaire, réponse FAQ « si j'arrête l'abonnement » (à aligner avec le contrat), textes légaux (relecture par un juriste).
+- **À valider par Nasser** : mention TVA sur les prix (avec son comptable), coût réel de l'e-mail pro compris dans les 75 €/an, réponse FAQ « si j'arrête l'abonnement » (à aligner avec le contrat), textes légaux (relecture par un juriste).
 - **À faire à l'ouverture (janvier 2027, à confirmer avec son comptable)** : numéro BCE, adresse et TVA dans `entreprise`, coordonnées, `site.referencement: true`, `site.url`, retrait du bandeau, vraie photo dans « À propos », tarifs si Nasser le souhaite.

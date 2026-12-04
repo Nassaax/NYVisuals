@@ -124,5 +124,77 @@
     "role": "Accompagnement d'entreprise : diagnostic, organisation, démarches, présence en ligne.",
     "lien": "https://pilotia-git-accueil-epure-nassaaxs-projects.vercel.app/index.html",
     "logo": "pilotia-logo-clair.png"
+  },
+  "tarifs": {
+    "_note": "Prix affichés sur le site et sur le flyer prix (marketing/tarifs). Montants choisis par Nasser le 04/12/2026. Mention TVA à confirmer avec son comptable avant l'ouverture.",
+    "mention": "Prix de départ. Devis gratuit et écrit avant de commencer.",
+    "formules": [
+      {
+        "id": "essentiel",
+        "nom": "Essentiel",
+        "prix": 300,
+        "aPartirDe": false,
+        "phrase": "Un site d’une page, simple et efficace.",
+        "items": [
+          "1 page claire et complète",
+          "Adapté au téléphone, à la tablette et à l’ordinateur",
+          "Mise en ligne comprise",
+          "Avec le suivi : 5 modifications par mois"
+        ]
+      },
+      {
+        "id": "pro",
+        "nom": "Pro",
+        "prix": 600,
+        "aPartirDe": false,
+        "conseil": true,
+        "phrase": "Un site plus riche, animé, à votre image.",
+        "items": [
+          "Tout l’Essentiel",
+          "Jusqu’à 5 pages",
+          "Design sur mesure, codé à la main",
+          "Création graphique : logo, carte de visite, affiches",
+          "Avec le suivi : 10 modifications par mois"
+        ]
+      },
+      {
+        "id": "surmesure",
+        "nom": "Sur mesure",
+        "prix": 1000,
+        "aPartirDe": true,
+        "phrase": "Un site complet, pensé autour de votre projet.",
+        "items": [
+          "Tout le Pro",
+          "Pages illimitées",
+          "Une vidéo en motion design, si besoin",
+          "Livraison prioritaire",
+          "Avec le suivi : modifications illimitées (usage raisonnable)"
+        ]
+      }
+    ],
+    "abonnements": [
+      {
+        "id": "hebergement",
+        "nom": "Hébergement, nom de domaine et e-mail pro",
+        "prix": 75,
+        "periode": "an",
+        "obligatoire": true,
+        "texte": "Je réserve et je gère votre nom de domaine, l’hébergement, la sécurité (cadenas https) et votre adresse e-mail pro. Vous n’avez rien à gérer.",
+        "points": [
+          "Nom de domaine réservé à votre nom : il reste à vous",
+          "Hébergement et sécurité",
+          "Adresse e-mail pro (ex. contact@votre-nom.be)"
+        ]
+      },
+      {
+        "id": "suivi",
+        "nom": "Suivi complet",
+        "prix": 200,
+        "periode": "an",
+        "recommande": true,
+        "texte": "Modifications, corrections et améliorations après la livraison."
+      }
+    ],
+    "autre": "Juste un logo, une vidéo ou des visuels pour vos réseaux ? Sur devis."
   }
 }

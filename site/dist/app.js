@@ -273,6 +273,26 @@
     if (alt) alt.addEventListener('click', function () { if (channels[1]) go(channels[1]); });
   }
 
+  /* ---------- tarifs : petite estimation (formule + abonnements) ---------- */
+  var estim = $('.estim');
+  if (estim && CFG.tarifs) {
+    var TF = CFG.tarifs;
+    var eur = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; };
+    var calc = function () {
+      var id = (estim.querySelector('input[name=e-plan]:checked') || {}).value;
+      var p = TF.plans.filter(function (x) { return x.id === id; })[0] || TF.plans[0];
+      var suivi = estim.querySelector('input[name=e-suivi]').checked;
+      var an = TF.heb + (suivi ? TF.suivi : 0);
+      estim.querySelector('[data-e=start]').textContent = (p.des ? 'dès ' : '') + eur(p.prix + an);
+      estim.querySelector('[data-e=year]').textContent = eur(an);
+      return p.nom + ' · ' + (p.des ? 'à partir de ' : '') + eur(p.prix) + ' + hébergement ' + eur(TF.heb) + '/an' + (suivi ? ' + suivi ' + eur(TF.suivi) + '/an' : '');
+    };
+    estim.addEventListener('change', calc);
+    calc();
+    var cta = estim.querySelector('[data-estim-cta]'), fField = d.querySelector('input[name=formule]');
+    if (cta && fField) cta.addEventListener('click', function () { fField.value = calc(); });
+  }
+
   /* ---------- profondeur : les captures du haut suivent la souris (ordinateur seulement) ---------- */
   var show = $('.showcase'), ghost = $('.ny-ghost');
   if (show && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
