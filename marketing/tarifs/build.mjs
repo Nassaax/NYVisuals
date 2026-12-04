@@ -94,7 +94,7 @@ const planCards = (opts = {}) => `<div class="plans">${T.formules.map((f) => `<a
 
 const subCards = (opts = {}) => `<div class="subs">${T.abonnements.map((a) => `<article class="sub${a.obligatoire ? ' must' : ''}">
   <span class="ico">${a.obligatoire ? lock : check}</span>
-  <div><p class="k">${a.obligatoire ? 'Obligatoire' : 'Conseillé'}</p><h4>${esc(a.nom)}</h4>${opts.texte === false ? '' : `<p class="t">${esc(a.texte)}</p>`}${a.points && opts.points !== false ? `<ul>${a.points.map((t) => `<li>${check}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>
+  <div><p class="k">${a.obligatoire ? 'Obligatoire' : 'Conseillé'}</p><h4>${esc(a.nom)}</h4>${opts.texte === false || (opts.texteSiPoints === false && a.points) ? '' : `<p class="t">${esc(a.texte)}</p>`}${a.points && opts.points !== false ? `<ul>${a.points.map((t) => `<li>${check}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}</div>
   <p class="pr">${eur(a.prix)}<small>par an</small></p>
 </article>`).join('')}</div>`;
 
@@ -110,23 +110,23 @@ const supp = () => `<div class="supp"><p class="k">${esc(S.titre)}</p><ul>${S.it
 const formats = {
   a4: {
     w: 794, h: 1123, pdf: true,
-    vars: '--h1:40px;--st:20px;--g:10px;--r:14px;--pp:14px;--pg:8px;--lg:5px;--ph:20px;--pr:28px;--sm:11px;--xs:10px;--bd:10px;--sh:15px;--sp:22px;--ic:36px;--fc:15px',
+    vars: '--h1:40px;--st:20px;--g:10px;--r:14px;--pp:14px;--pg:8px;--lg:4px;--ph:20px;--pr:28px;--sm:10.8px;--xs:10px;--bd:10px;--sh:15px;--sp:22px;--ic:36px;--fc:15px',
     body: `
-<header class="top" style="padding:28px 44px 24px">
+<header class="top" style="padding:26px 44px 20px">
   ${svg('logo/final/symbole-fonce.svg', 'ghost', 'g1').replace('class="ghost"', 'class="ghost" style="right:-40px;top:-30px;width:260px"')}
   ${svg('logo/final/logo-horizontal-fonce.svg', 'logo', 'l1').replace('class="logo"', 'class="logo" style="width:190px"')}
   <h1 style="margin-top:20px">Des prix clairs,<br><em>dès le départ.</em></h1>
-  <p style="margin-top:12px;font-size:13px;color:#a9b0bf;max-width:520px;line-height:1.45">Logo, site web et visuels pour entrepreneurs, indépendants et startups. Trois formules pour votre site, puis un abonnement annuel pour qu’il reste en ligne.</p>
+  <p style="margin-top:10px;font-size:12.5px;color:#a9b0bf;max-width:620px;line-height:1.45">Logo, site web et visuels pour entrepreneurs, indépendants et startups. Trois formules pour votre site, puis un abonnement annuel pour qu’il reste en ligne.</p>
 </header>
-<main style="padding:20px 44px 0;display:grid;gap:14px">
+<main style="padding:18px 44px 0;display:grid;gap:11px">
   <section><h2 class="step" style="margin-bottom:18px"><span>01</span>Votre site</h2>${planCards()}</section>
-  <section><h2 class="step" style="margin-bottom:10px"><span>02</span>Les abonnements</h2>${subCards()}</section>
+  <section><h2 class="step" style="margin-bottom:10px"><span>02</span>Les abonnements</h2>${subCards({ texteSiPoints: false })}</section>
   ${example()}
   ${supp()}
 </main>
-<footer class="foot" style="position:absolute;left:0;right:0;bottom:0;height:78px;padding:0 44px">
+<footer class="foot" style="position:absolute;left:0;right:0;bottom:0;height:62px;padding:0 44px">
   <div class="c">${igIco}${esc(ig)}</div>
-  <div><small>${esc(T.mention)}<br>${esc(cfg.zone)} · Ouverture janvier 2027</small></div>
+  <div><small style="font-size:13px">${esc(cfg.zone)}</small></div>
 </footer>`,
   },
   carre: {
@@ -146,7 +146,7 @@ const formats = {
 </main>
 <footer class="foot" style="position:absolute;left:0;right:0;bottom:0;height:96px;padding:0 56px">
   <div class="c">${igIco}${esc(ig)}</div>
-  <div><small style="font-size:16px">Création : paiement unique · Abonnements : par an<br>Devis gratuit et écrit avant de commencer</small></div>
+  <div><small style="font-size:16px">Création : paiement unique · Abonnements : par an</small></div>
 </footer>`,
   },
 };
